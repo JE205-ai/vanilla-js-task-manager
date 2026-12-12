@@ -1,24 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Task Manager</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="container">
-    <h1>My Tasks</h1>
-    <div class="input-group">
-      <input type="text" id="taskInput" placeholder="Add a new task...">
-      <button id="addBtn">Add</button>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks — Team Workspace</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <!-- Left Panel: Task Manager -->
+      <section class="tasks-panel">
+        <header class="panel-header">
+          <div class="title-row">
+            <h1>My Tasks</h1>
+            <span class="workspace-badge">Team Workspace</span>
+          </div>
+          <div class="progress-wrapper">
+            <div class="progress-labels">
+              <span id="progress-text">0 of 0 tasks completed</span>
+              <span id="progress-percent" class="percent-pill">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </header>
 
-    <!-- NEW: Live Task Counter -->
-    <p id="taskCounter">0 tasks remaining</p>
+        <!-- Filter Tabs -->
+        <nav class="filter-tabs" aria-label="Task filters">
+          <button class="tab-btn active" data-filter="all">
+            All (<span id="count-all">0</span>)
+          </button>
+          <button class="tab-btn" data-filter="active">
+            In Progress (<span id="count-active">0</span>)
+          </button>
+          <button class="tab-btn" data-filter="completed">
+            Done (<span id="count-completed">0</span>)
+          </button>
+        </nav>
 
-    <ul id="taskList"></ul>
-  </div>
-  <script src="script.js"></script>
-</body>
+        <!-- Add Task Form -->
+        <form id="task-form" class="add-task-form">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Add a new team task..."
+            required
+            autocomplete="off"
+          />
+          <select id="tag-select" aria-label="Task category">
+            <option value="Frontend">Frontend</option>
+            <option value="Design">Design</option>
+            <option value="Urgent">Urgent</option>
+            <option value="Docs">Docs</option>
+          </select>
+          <button type="submit" class="btn-primary">+ Add Task</button>
+        </form>
+
+        <!-- Task List -->
+        <ul id="task-list" class="task-list"></ul>
+
+        <footer class="panel-footer">
+          <span id="remaining-text">0 tasks remaining</span>
+          <span>Click any task to open discussion</span>
+        </footer>
+      </section>
+
+      <!-- Right Panel: Team Discussion Chat -->
+      <aside class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p id="active-task-status" class="chat-subtitle">Select a task</p>
+            <h2 id="active-task-title">Task Discussion</h2>
+          </div>
+          <div class="member-switcher">
+            <label for="user-select">Posting as:</label>
+            <select id="user-select">
+              <option value="Joya">Joya</option>
+              <option value="David Miller">David Miller</option>
+              <option value="Alex Rivera">Alex Rivera</option>
+            </select>
+          </div>
+        </header>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Write a team comment..."
+            required
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-send">Send</button>
+        </form>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>
